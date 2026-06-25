@@ -1,5 +1,5 @@
-import React from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Animated, Platform, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../theme/colors';
 import { s } from '../theme/spacing';
@@ -11,8 +11,22 @@ interface StatCardProps {
 
 export function StatCard({ metric }: StatCardProps) {
   const isUp = metric.trend === 'up';
+  const enterAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    enterAnim.setValue(0);
+    Animated.timing(enterAnim, {
+      toValue: 1,
+      duration: 450,
+      useNativeDriver: true,
+    }).start();
+  }, [enterAnim, metric.value]);
+
+  const translateY = enterAnim.interpolate({ inputRange: [0, 1], outputRange: [s(2), 0] });
+  const scale = enterAnim.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1] });
+
   return (
-    <View style={styles.card}>
+    <Animated.View style={[styles.card, { opacity: enterAnim, transform: [{ translateY }, { scale }] }]}>
       <View style={styles.header}>
         <Text style={styles.label}>{metric.label}</Text>
         <View style={[styles.trendBadge, { backgroundColor: isUp ? colors.success : colors.error }]}
@@ -24,7 +38,7 @@ export function StatCard({ metric }: StatCardProps) {
         {metric.value}
         {metric.unit ? metric.unit : ''}
       </Text>
-    </View>
+    </Animated.View>
   );
 }
 

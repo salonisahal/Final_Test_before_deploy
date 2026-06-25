@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     padding: s(3),
     borderRadius: s(3),
     backgroundColor: colors.surface,
-    marginBottom: s(3),
+    marginBottom: s(2),
     ...Platform.select({
       ios: {
         shadowColor: colors.shadowColor,
