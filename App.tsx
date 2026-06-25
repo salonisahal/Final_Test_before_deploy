@@ -4,7 +4,7 @@ import { Platform, StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { enableScreens } from 'react-native-screens';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { NavigationContainer } from '@react-navigation/native';
+import { DarkTheme, NavigationContainer, Theme } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import {
   Inter_400Regular,
@@ -13,8 +13,22 @@ import {
   Inter_700Bold,
 } from '@expo-google-fonts/inter';
 import { RootNavigator } from './src/navigation';
+import { colors } from './src/theme/colors';
 
 enableScreens(Platform.OS !== 'web');
+
+const appTheme: Theme = {
+  ...DarkTheme,
+  colors: {
+    ...DarkTheme.colors,
+    primary: colors.primary,
+    background: colors.background,
+    card: colors.surface,
+    text: colors.textPrimary,
+    border: colors.border,
+    notification: colors.accent,
+  },
+};
 
 export default function App() {
   const [fontsLoaded] = useFonts({
@@ -29,7 +43,7 @@ export default function App() {
   return (
     <GestureHandlerRootView style={styles.root}>
       <SafeAreaProvider style={styles.root}>
-        <NavigationContainer>
+        <NavigationContainer theme={appTheme}>
           <RootNavigator />
         </NavigationContainer>
       </SafeAreaProvider>

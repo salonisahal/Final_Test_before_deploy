@@ -86,7 +86,7 @@ function AppProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session>(null);
   const [user, setUser] = useState<UserProfile | null>(mockUser);
   const [selectedPlanId, setSelectedPlanIdState] = useState('professional');
-  const [theme, setThemeState] = useState<ThemeMode>('light');
+  const [theme, setThemeState] = useState<ThemeMode>('dark');
   const [notificationsEnabled, setNotificationsEnabledState] = useState(true);
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [contactSubmissions, setContactSubmissions] = useState<ContactSubmission[]>([]);
@@ -208,7 +208,7 @@ function AppProvider({ children }: { children: React.ReactNode }) {
     setContactSubmissions([]);
     setNotifications([]);
     setSelectedPlanIdState('professional');
-    setThemeState('light');
+    setThemeState('dark');
     setNotificationsEnabledState(true);
     setUser(mockUser);
     setSession(null);
